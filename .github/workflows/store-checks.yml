@@ -35,7 +35,7 @@ concurrency:
 
 jobs:
   checks:
-    uses: apoorvdarshan/store-release/.github/workflows/checks.yml@f5831056cd1bdfeb392a717ef9dc29da5060ec09 # v0.4.0
+    uses: apoorvdarshan/store-release/.github/workflows/checks.yml@662d30775dabfeb923d1465c104749f2b85e0344 # v0.6.1
     permissions:
       contents: read
 
