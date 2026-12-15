@@ -8,7 +8,7 @@
     "test:visits": "node --test scripts/test-visits.mjs"
   },
   "devDependencies": {
-    "sharp": "^0.35.5",
-    "wrangler": "^4.155.0"
+    "sharp": "^0.35.6",
+    "wrangler": "^4.173.1"
   }
 }
