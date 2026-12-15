@@ -370,6 +370,54 @@ function loadImageForPDF(src) {
   });
 }
 
+// Public visitor count in the footer, from visits.apoorvdarshan.com. Runs only on
+// the deployed site and counts this browser at most once a day (UTC); if the count
+// can't be loaded, nothing is shown.
+const VISITS_URL = "https://visits.apoorvdarshan.com/v1/pcm-notes";
+const VISIT_DAY_KEY = "visit-day";
+
+async function loadVisits(onCount, today = new Date().toISOString().slice(0, 10)) {
+  if (location.protocol !== "https:" || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+
+  let counted;
+  try {
+    counted = localStorage.getItem(VISIT_DAY_KEY) === today;
+  } catch {
+    // Storage is blocked: only read the count, so this browser can't inflate it.
+    counted = true;
+  }
+
+  try {
+    const response = await fetch(VISITS_URL, {
+      method: counted ? "GET" : "POST",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return;
+    const { visits } = await response.json();
+    if (!Number.isFinite(visits) || visits <= 0) return;
+    try {
+      localStorage.setItem(VISIT_DAY_KEY, today);
+    } catch {
+      // Storage is blocked: still show the count.
+    }
+    onCount(visits);
+  } catch {
+    // The count is optional: on any failure the footer simply shows none.
+  }
+}
+
+// A no-break space keeps the number and its label together when the footer wraps.
+function formatVisits(count) {
+  return new Intl.NumberFormat("en-US").format(count) + (count === 1 ? "\u00a0visitor" : "\u00a0visitors");
+}
+
+function showVisits(count) {
+  document.querySelectorAll("[data-visit-count]").forEach((element) => {
+    element.textContent = ` · ${formatVisits(count)}`;
+    element.hidden = false;
+  });
+}
+
 // Initialize page based on current location
 async function initializePage() {
   initializeTheme();
@@ -377,6 +425,8 @@ async function initializePage() {
   document.querySelectorAll("[data-current-year]").forEach((element) => {
     element.textContent = String(new Date().getFullYear());
   });
+
+  loadVisits(showVisits);
 
   const path = window.location.pathname.replace(/\/+$/, "");
   const page = path.substring(path.lastIndexOf("/") + 1).replace(/\.html$/i, "");
