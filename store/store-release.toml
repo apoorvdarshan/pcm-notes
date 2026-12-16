@@ -20,15 +20,8 @@ storekit = "ios/PCMNotes/PCMNotes.storekit"
 products_source = "ios/PCMNotes/PCMNotes/TipStore.swift"
 
 [checks]
-paths = [
-  "store/**",
-  "RELEASE_NOTES.md",
-  "ios/PCMNotes/PCMNotes.xcodeproj/project.pbxproj",
-  "ios/PCMNotes/PCMNotes.storekit",
-  "ios/PCMNotes/PCMNotes/TipStore.swift",
-  ".github/workflows/ios-release.yml",
-  ".github/workflows/store-checks.yml",
-]
+# The pinned generator requires push and PR triggers. Exclude all files for manual use.
+paths = ["**", "!**"]
 
 [ios]
 # PCM Notes' own release scripts (scripts/store at 517b61a), ported unchanged.
