@@ -1,6 +1,6 @@
 # Atheris (coverage-guided Python fuzzing) for the fuzz targets in this directory.
-# Installed by .github/workflows/fuzz.yml with --require-hashes on Python 3.12, Linux x86_64.
-# Dependabot keeps the version and hashes current. To pin by hand:
+# Install locally with --require-hashes on Python 3.12, Linux x86_64.
+# To update the pin:
 #   echo atheris==<version> | uv pip compile - --generate-hashes --python-version 3.12 \
 #     --python-platform x86_64-manylinux_2_28 --no-header
 atheris==3.1.0 \

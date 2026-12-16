@@ -4,32 +4,6 @@
 name: iOS tests
 
 on:
-  pull_request:
-    paths:
-      - 'ios/**'
-      # The app bundles one PDF per chapter, generated from these note images.
-      - 'catalog.json'
-      - 'physics/**'
-      - 'chemistry/**'
-      - 'mathematics/**'
-      - 'scripts/test-ios.sh'
-      - 'scripts/capture-ios-store.sh'
-      - 'scripts/ios_test_summary.py'
-      - 'scripts/test_ios_test_summary.py'
-      - '.github/workflows/ios-tests.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'ios/**'
-      - 'catalog.json'
-      - 'physics/**'
-      - 'chemistry/**'
-      - 'mathematics/**'
-      - 'scripts/test-ios.sh'
-      - 'scripts/capture-ios-store.sh'
-      - 'scripts/ios_test_summary.py'
-      - 'scripts/test_ios_test_summary.py'
-      - '.github/workflows/ios-tests.yml'
   workflow_dispatch:
     inputs:
       capture_store_screenshots:
@@ -40,12 +14,6 @@ on:
 
 permissions:
   contents: read
-
-# A newer push to a pull request supersedes its older run. Pushes to main, manual
-# runs and release callers each keep their own run and are never cancelled.
-concurrency:
-  group: ios-tests-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ios-tests:

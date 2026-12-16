@@ -1,8 +1,7 @@
 # Contributing to PCM Notes
 
 Thanks for helping improve PCM Notes. Bug reports, feature ideas, corrections to
-the notes and code changes are all welcome. Everyone taking part follows the
-[Code of Conduct](CODE_OF_CONDUCT.md).
+the notes and code changes are all welcome.
 
 ## Reporting bugs
 
@@ -43,11 +42,9 @@ The project has one maintainer, who reviews and merges every pull request.
 1. For anything bigger than a small fix, open an issue first so the approach can be
    agreed before you spend time on it.
 2. Fork the repository and branch from `main`.
-3. Keep each pull request to one focused change, and fill in the pull request
-   template.
+3. Keep each pull request to one focused change.
 4. Add or update tests (see [Tests](#tests)) and make sure the checks pass.
-5. Open the pull request against `main`. The `main` branch only changes through
-   pull requests, and every required check must pass before a merge.
+5. Open the pull request against `main`.
 
 By contributing, you agree that your contribution is licensed under the
 [MIT License](LICENSE), like the rest of the source code. The notes, images and
@@ -98,25 +95,10 @@ add a test that fails without the fix.
 | Parsers of untrusted input | A fuzz target in `fuzz/` | `python3 -m unittest discover -s fuzz -p 'test_*.py'` |
 
 `scripts/test-ios.sh` creates its own simulators and deletes them afterwards; see
-[docs/ios-testing.md](docs/ios-testing.md). GitHub Actions runs all of these on
-pull requests, so you can also rely on the checks on your pull request.
+[docs/ios-testing.md](docs/ios-testing.md).
 
-### Automated checks
-
-Pull requests run, depending on the files changed:
-
-- **iOS tests:** unit and UI tests on iPhone and iPad simulators;
-- **Store checks:** the store data, `store/store-release.toml` and the release
-  callers, checked against the pinned store-release version;
-- **CodeQL:** static analysis of the Python, JavaScript and workflow code (the
-  Swift app is analysed weekly and for each release tag);
-- **Fuzzing:** the fuzz targets in `fuzz/` with Atheris;
-- **Dependency review:** blocks newly added dependencies with known high-severity
-  vulnerabilities.
-
-Security alerts from CodeQL, fuzzing or Dependabot are fixed before a release.
-[OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/pcm-notes)
-checks the repository's security practices every week.
+Run **Chapter catalog**, **iOS tests** and **Store checks** from GitHub Actions
+as needed. The release workflow calls **iOS tests** before uploading a build.
 
 ## Releases
 

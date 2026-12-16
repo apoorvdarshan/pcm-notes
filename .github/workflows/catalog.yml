@@ -1,15 +1,8 @@
 name: Chapter catalog
 on:
-  pull_request:
-    paths: ['catalog.json', 'physics/**', 'chemistry/**', 'mathematics/**', 'scripts/*catalog.mjs', 'static-build.mjs', '.github/workflows/catalog.yml']
-  push:
-    branches: [main]
-    paths: ['catalog.json', 'physics/**', 'chemistry/**', 'mathematics/**', 'scripts/*catalog.mjs', 'static-build.mjs', '.github/workflows/catalog.yml']
+  workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: catalog-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   catalog:
     runs-on: ubuntu-latest

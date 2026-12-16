@@ -3,10 +3,7 @@
 The **iOS tests** GitHub Actions workflow builds the Debug app once and runs the
 `PCMNotesTests` unit tests and `PCMNotesUITests` UI tests on iOS simulators: the unit
 tests and the iPhone UI tests on an iPhone, and the iPad-only reader tests
-(`iPadReaderUITests`) on an iPad, so every test runs exactly once. It runs for
-pull requests and pushes to `main` that change the app (`ios/`), the note images it
-bundles (`physics/`, `chemistry/`, `mathematics/`) or the test tooling, and by
-hand. The iOS Release workflow also runs it before uploading a build. It never
+(`iPadReaderUITests`) on an iPad, so every test runs exactly once. Run it on demand. The iOS Release workflow also runs it before uploading a build. It never
 archives, signs, uploads or calls App Store Connect.
 
 ## Run locally
@@ -30,8 +27,7 @@ GitHub runs Xcode 27 on the `xcode-27` runner, caches the pinned Swift packages
 (keyed on `Package.resolved`, resolved with
 `-onlyUsePackageVersionsFromResolvedFile`) and checks out only the app and the note
 images, not the website or marketing images. Tests run serially, without retries.
-A newer push to a pull request cancels its older run; `main` runs are never
-cancelled. On failure, the `.xcresult` bundles (with UI test screenshots) and logs
+On failure, the `.xcresult` bundles (with UI test screenshots) and logs
 are kept as an artifact for seven days.
 
 ## What is covered

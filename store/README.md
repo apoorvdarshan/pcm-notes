@@ -16,8 +16,8 @@ store-release by commit SHA, with the version in a `# vX.Y.Z` comment (v0.3.0 to
 **Nothing reaches the App Store unless its switch is on**, and merging never
 releases: only a tag push does. The callers are rendered by store-release
 (`run.py callers render`); Store checks fails when one is edited by hand or pins
-anything but a store-release release. Dependabot moves both pins to a new
-store-release release in one PR of its own, seven days after it is published.
+anything but a store-release release. Update both pins together when adopting a new
+store-release version.
 
 How the pipeline behaves is documented in store-release (v0.3.0):
 [PCM Notes' flow](https://github.com/apoorvdarshan/store-release/blob/v0.3.0/docs/flows.md#pcm-notes-iosflow--pcm-notes),

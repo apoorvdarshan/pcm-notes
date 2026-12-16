@@ -15,11 +15,6 @@
   <img alt="License: MIT (code)" src="https://img.shields.io/badge/license-MIT%20(code)-f2b632?style=flat-square" />
 </p>
 
-<p align="center">
-  <a href="https://www.bestpractices.dev/projects/15501"><img src="https://www.bestpractices.dev/projects/15501/badge" alt="OpenSSF Best Practices" /></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/apoorvdarshan/pcm-notes"><img src="https://api.scorecard.dev/projects/github.com/apoorvdarshan/pcm-notes/badge" alt="OpenSSF Scorecard" /></a>
-</p>
-
 ---
 
 **PCM Notes** turns a large handwritten Physics, Chemistry, and Mathematics archive into a focused native reader for iPhone and iPad. Find a chapter, open its complete PDF, and keep revising without waiting for a connection.
@@ -107,15 +102,9 @@ bash scripts/test-ios.sh
 
 Runs the unit tests and UI tests on task-owned iPhone and iPad simulators (see
 [`docs/ios-testing.md`](docs/ios-testing.md)). The **iOS tests** workflow runs the
-same script on every pull request and push to `main` that changes the app or its
-notes.
+same script on demand and before release uploads. Debug builds treat compiler warnings as errors.
 
-Debug builds treat compiler warnings as errors. Other checks on pull requests:
-CodeQL static analysis of the Python tooling, website JavaScript and workflows
-(the Swift app weekly and for each release tag); Atheris fuzzing of the release parsers in [`fuzz/`](fuzz/)
-(`python3 -m unittest discover -s fuzz -p 'test_*.py'` replays them locally);
-dependency review; and offline tests of the release tooling. OpenSSF Scorecard
-checks the repository weekly.
+Replay the local fuzz tests with `python3 -m unittest discover -s fuzz -p 'test_*.py'`.
 
 ### Releases
 
@@ -157,7 +146,7 @@ App Store privacy label: **Purchases → Purchase History**, used for **App Func
 
 ## 🤝 Contributing
 
-Bug reports, corrections to the notes, feature ideas and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+Bug reports, corrections to the notes, feature ideas and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## 📜 License
 
